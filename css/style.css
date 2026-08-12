@@ -1,10 +1,5 @@
-/*==============================
- Metodologías, arquitecturas y formas de organizar los selectores
- Vamos usar BEM (Significa Block, Element, Modifier  / Bloque, Elemento, Modificador)
-============================== */
-
 /* ==============================
-   RESET
+   RESET & BOX MODEL
 ============================== */
 * {
     margin: 0;
@@ -17,10 +12,11 @@ html {
 }
 
 /* ==============================
-   CONFIGURACIÓN GENERAL
+   VARIABLES / DESIGN TOKENS
 ============================== */
 :root {
     --color-primary: #2563eb;
+    --color-primary-hover: #1d4ed8;
     --color-success: #16a34a;
 
     --color-dark: #111827;
@@ -38,12 +34,20 @@ html {
     --container-width: 1200px;
 }
 
-
 body {
     font-family: Arial, sans-serif;
     color: var(--color-dark);
     background-color: var(--color-white);
     line-height: 1.5;
+}
+
+/* ==============================
+   ACCESIBILIDAD (:focus-visible)
+============================== */
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 3px;
 }
 
 /* ==============================
@@ -65,9 +69,6 @@ body {
     justify-content: space-between;
 }
 
-/* ==============================
-   LOGO
-============================== */
 .header__logo {
     color: var(--color-primary);
     font-size: 24px;
@@ -75,9 +76,6 @@ body {
     text-decoration: none;
 }
 
-/* ==============================
-   NAVEGACIÓN
-============================== */
 .header__nav {
     display: flex;
     gap: 30px;
@@ -89,12 +87,13 @@ body {
     font-size: 15px;
     transition: color 0.2s ease;
 }
+
 .header__link:hover {
     color: var(--color-primary);
 }
 
 /* ==============================
-   BOTÓN
+   BOTONES
 ============================== */
 .button {
     display: inline-flex;
@@ -105,39 +104,37 @@ body {
     font-size: 14px;
     font-weight: 600;
     text-decoration: none;
-    transition:
-        background-color 0.2s ease,
-        color 0.2s ease,
-        transform 0.2s ease;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.button:active {
+    transform: translateY(0);
 }
 
 .button--primary {
     color: var(--color-white);
     background-color: var(--color-primary);
 }
-.button--primary:hover{
-    background-color: #1d4ed8;
+
+.button--primary:hover {
+    background-color: var(--color-primary-hover);
     transform: translateY(-1px);
 }
 
-/* ==============================
-   BOTÓN SECUNDARIO
-============================== */
 .button--secondary {
     color: var(--color-primary);
     background-color: var(--color-light);
     border: 1px solid var(--color-primary);
 }
+
 .button--secondary:hover {
     color: var(--color-white);
     background-color: var(--color-primary);
 }
 
-
 /* ==============================
    HERO
 ============================== */
-
 .hero {
     padding: 100px 0;
     background-color: var(--color-background);
@@ -184,7 +181,6 @@ body {
 /* ==============================
    CATEGORÍAS
 ============================== */
-
 .categories {
     padding: 100px 0;
     background-color: var(--color-white);
@@ -204,7 +200,6 @@ body {
 .categories__tag {
     display: inline-block;
     margin-bottom: 12px;
-
     color: var(--color-success);
     font-size: 14px;
     font-weight: 600;
@@ -212,25 +207,15 @@ body {
 
 .categories__title {
     margin-bottom: 16px;
-
     color: var(--color-dark);
     font-size: 38px;
 }
 
-
-/* ==============================
-   GRID
-============================== */
 .categories__grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 24px;
 }
-
-
-/* ==============================
-   TARJETA DE CATEGORÍA
-============================== */
 
 .category-card {
     padding: 30px;
@@ -254,7 +239,6 @@ body {
 
 .category-card__title {
     margin-bottom: 10px;
-
     color: var(--color-dark);
     font-size: 20px;
 }
@@ -299,36 +283,25 @@ body {
     font-size: 38px;
 }
 
-/* ==============================
-   GRID DE SERVICIOS
-============================== */
 .featured-services__grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 24px;
 }
 
-/* ==============================
-   SERVICE CARD
-============================== */
 .service-card {
     overflow: hidden;
     background-color: var(--color-white);
     border: 1px solid var(--color-border);
     border-radius: 12px;
     transition: transform 0.2s ease, box-shadow 0.2s ease;
-
 }
 
 .service-card:hover {
     transform: translateY(-5px);
     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
-
 }
 
-/* ==============================
-   IMAGEN
-============================== */
 .service-card__image {
     height: 220px;
     position: relative;
@@ -336,7 +309,6 @@ body {
     background-image: url("https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=800&q=80");
     background-size: cover;
     background-position: center;
-
 }
 
 .service-card__image--electrician {
@@ -359,9 +331,6 @@ body {
     font-weight: 600;
 }
 
-/* ==============================
-   CONTENIDO DE LA TARJETA
-============================== */
 .service-card__content {
     padding: 24px;
 }
@@ -380,9 +349,6 @@ body {
     line-height: 1.4;
 }
 
-/* ==============================
-   INFORMACIÓN
-============================== */
 .service-card__info {
     display: flex;
     gap: 20px;
@@ -390,10 +356,6 @@ body {
     color: var(--color-muted);
     font-size: 13px;
 }
-
-/* ==============================
-   FOOTER DE LA TARJETA
-============================== */
 
 .service-card__footer {
     display: flex;
@@ -416,6 +378,7 @@ body {
     font-weight: 600;
     text-decoration: none;
     white-space: nowrap;
+    transition: color 0.2s ease;
 }
 
 .service-card__link:hover {
@@ -425,7 +388,6 @@ body {
 /* ==============================
    CÓMO FUNCIONA
 ============================== */
-
 .how-it-works {
     padding: 100px 0;
     background-color: var(--color-white);
@@ -440,14 +402,12 @@ body {
 .how-it-works__header {
     max-width: 650px;
     margin: 0 auto 60px;
-
     text-align: center;
 }
 
 .how-it-works__tag {
     display: inline-block;
     margin-bottom: 12px;
-
     color: var(--color-success);
     font-size: 14px;
     font-weight: 600;
@@ -455,7 +415,6 @@ body {
 
 .how-it-works__title {
     margin-bottom: 16px;
-
     color: var(--color-dark);
     font-size: 38px;
 }
@@ -466,10 +425,6 @@ body {
     line-height: 1.6;
 }
 
-/* ==============================
-   PASOS
-============================== */
-
 .how-it-works__steps {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -478,7 +433,6 @@ body {
 
 .step {
     position: relative;
-
     text-align: center;
 }
 
@@ -486,7 +440,6 @@ body {
     position: absolute;
     top: 0;
     right: 20px;
-
     color: var(--color-border);
     font-size: 48px;
     font-weight: 700;
@@ -496,20 +449,16 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-
     width: 70px;
     height: 70px;
     margin: 0 auto 24px;
-
     background-color: var(--color-light);
     border-radius: 50%;
-
     font-size: 28px;
 }
 
 .step__title {
     margin-bottom: 12px;
-
     color: var(--color-dark);
     font-size: 20px;
 }
@@ -523,7 +472,6 @@ body {
 /* ==============================
    JOIN US
 ============================== */
-
 .join-us {
     padding: 100px 0;
     background-color: var(--color-light);
@@ -547,7 +495,6 @@ body {
 .join-us__tag {
     display: inline-block;
     margin-bottom: 12px;
-
     color: var(--color-primary);
     font-size: 14px;
     font-weight: 600;
@@ -555,7 +502,6 @@ body {
 
 .join-us__title {
     margin-bottom: 18px;
-
     color: var(--color-dark);
     font-size: 40px;
     line-height: 1.2;
@@ -563,24 +509,17 @@ body {
 
 .join-us__description {
     margin-bottom: 25px;
-
     color: var(--color-text-light);
     font-size: 17px;
     line-height: 1.6;
 }
 
-/* ==============================
-   BENEFICIOS
-============================== */
-
 .join-us__benefits {
     display: flex;
     flex-direction: column;
     gap: 12px;
-
     margin: 0 0 30px;
     padding: 0;
-
     list-style: none;
 }
 
@@ -588,7 +527,6 @@ body {
     display: flex;
     align-items: center;
     gap: 10px;
-
     color: var(--color-text);
     font-size: 15px;
 }
@@ -597,22 +535,14 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-
     width: 22px;
     height: 22px;
-
     color: var(--color-white);
     background-color: var(--color-success);
-
     border-radius: 50%;
-
     font-size: 13px;
     font-weight: 700;
 }
-
-/* ==============================
-   VISUAL
-============================== */
 
 .join-us__visual {
     width: 400px;
@@ -623,13 +553,10 @@ body {
     display: flex;
     align-items: center;
     gap: 18px;
-
     padding: 25px;
-
     background-color: var(--color-white);
     border: 1px solid #dbeafe;
     border-radius: 16px;
-
     box-shadow: 0 15px 35px rgba(37, 99, 235, 0.12);
 }
 
@@ -637,13 +564,10 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-
     width: 60px;
     height: 60px;
-
     background-color: var(--color-light);
     border-radius: 12px;
-
     font-size: 30px;
 }
 
@@ -654,7 +578,6 @@ body {
 
 .join-us__card-title {
     margin-bottom: 5px;
-
     color: var(--color-dark);
     font-size: 16px;
 }
@@ -668,26 +591,20 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-
     width: 28px;
     height: 28px;
     margin-left: auto;
-
     color: var(--color-white);
     background-color: var(--color-success);
-
     border-radius: 50%;
-
     font-size: 14px;
 }
 
 /* ==============================
    FOOTER
 ============================== */
-
 .footer {
     padding: 70px 0 25px;
-
     color: var(--color-white);
     background-color: var(--color-dark);
 }
@@ -702,7 +619,6 @@ body {
     display: grid;
     grid-template-columns: 2fr 1fr 1fr 1fr;
     gap: 50px;
-
     padding-bottom: 50px;
 }
 
@@ -713,7 +629,6 @@ body {
 .footer__logo {
     display: inline-block;
     margin-bottom: 15px;
-
     color: var(--color-white);
     font-size: 26px;
     font-weight: 700;
@@ -734,7 +649,6 @@ body {
 
 .footer__title {
     margin-bottom: 8px;
-
     color: var(--color-white);
     font-size: 15px;
 }
@@ -743,7 +657,6 @@ body {
     color: var(--color-footer-text);
     font-size: 14px;
     text-decoration: none;
-
     transition: color 0.2s ease;
 }
 
@@ -751,19 +664,12 @@ body {
     color: var(--color-white);
 }
 
-
-/* ==============================
-   FOOTER BOTTOM
-============================== */
-
 .footer__bottom {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 30px;
-
     padding-top: 25px;
-
     border-top: 1px solid var(--color-text);
 }
 
@@ -778,15 +684,10 @@ body {
 }
 
 /* ==============================
-   TABLET
+   MEDIA QUERIES (RESPONSIVE)
 ============================== */
-
 @media (max-width: 900px) {
-
-    .header__container {
-        gap: 20px;
-    }
-
+    .header__container,
     .header__nav {
         gap: 20px;
     }
@@ -795,26 +696,13 @@ body {
         font-size: 14px;
     }
 
-    .header__logo {
-        font-size: 24px;
-    }
-
-    .categories__grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
+    .categories__grid,
     .featured-services__grid {
         grid-template-columns: repeat(2, 1fr);
     }
 
     .how-it-works__steps {
-        grid-template-columns: repeat(3, 1fr);
         gap: 25px;
-    }
-
-
-    .hero__container {
-        gap: 40px;
     }
 
     .hero__title {
@@ -825,14 +713,12 @@ body {
         font-size: 16px;
     }
 
-
     .categories,
     .featured-services,
     .how-it-works,
     .join-us {
         padding: 80px 0;
     }
-
 
     .categories__title,
     .featured-services__title,
@@ -844,7 +730,6 @@ body {
         font-size: 36px;
     }
 
-
     .join-us__container {
         gap: 40px;
     }
@@ -852,22 +737,11 @@ body {
     .join-us__visual {
         width: 350px;
     }
-
 }
 
-/* ==============================
-   MOBILE
-============================== */
-
 @media (max-width: 600px) {
-    .categories__grid {
-        grid-template-columns: 1fr;
-    }
-
-    .featured-services__grid {
-        grid-template-columns: 1fr;
-    }
-
+    .categories__grid,
+    .featured-services__grid,
     .how-it-works__steps {
         grid-template-columns: 1fr;
     }

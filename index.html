@@ -1,41 +1,55 @@
-<!DOCTYPE html> <!--Le dice al navegador: "Este documento utiliza HTML5." -->
-<html lang="es"> <!--lang="es" indica que el contenido está en español.-->
+<!DOCTYPE html>
+<html lang="es">
 
 <head>
-    <!--Aquí colocamos información sobre la página, pero que normalmente no aparece directamente dentro de la página-->
-    <meta charset="UTF-8"><!--Permite trabajar correctamente con caracteres como: á é í ó ú ñ ¿ ¡-->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"><!--Esto es muy importante para responsive design.
-    Le indica al navegador cómo debe adaptar la página al tamaño de la pantalla.-->
-    <title>CercaYa | Encuentra servicios cerca de ti</title> <!--Esto aparecerá en la pestaña del navegador.-->
-    <link rel="stylesheet" href="css/style.css"><!--Estamos conectando: index.html -- css/style.css -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CercaYa | Encuentra servicios cerca de ti</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
-<!--Vamos usar BEM-->
 
 <body>
 
     <header class="header">
         <div class="header__container">
 
-            <a href="#" class="header__logo">
+            <a href="#inicio" class="header__logo">
                 CercaYa
             </a>
 
             <nav class="header__nav">
-                <a href="#" class="header__link">Inicio</a>
-                <a href="#" class="header__link">Servicios</a>
-                <a href="#" class="header__link">Cómo funciona</a>
-                <a href="#" class="header__link">Nosotros</a>
-                <a href="#" class="header__link">Contacto</a>
+
+                <a href="#inicio" class="header__link">
+                    Inicio
+                </a>
+
+                <a href="#servicios" class="header__link">
+                    Servicios
+                </a>
+
+                <a href="#como-funciona" class="header__link">
+                    Cómo funciona
+                </a>
+
+                <a href="#" class="header__link">
+                    Nosotros
+                </a>
+
+                <a href="#" class="header__link">
+                    Contacto
+                </a>
+
             </nav>
 
-            <a href="#" class="button button--primary">
+            <a href="#unete" class="button button--primary">
                 Ofrecer mi servicio
             </a>
 
         </div>
     </header>
+
     <main>
-        <section class="hero">
+        <section id="inicio" class="hero">
             <div class="hero__container">
                 <div class="hero__content">
                     <span class="hero__tag">
@@ -49,17 +63,18 @@
                         lo que necesitas de forma rápida y sencilla.
                     </p>
                     <div class="hero__actions">
-                        <a href="" class="button button--primary">
-                            Buscas servicios
+                        <a href="#servicios" class="button button--primary">
+                            Buscar servicios
                         </a>
-                        <a href="" class="button button--secondary">
-                            Ofrecer mi servicios
+                        <a href="#unete" class="button button--secondary">
+                            Ofrecer mi servicio
                         </a>
                     </div>
                 </div>
             </div>
         </section>
-        <section class="categories">
+
+        <section id="servicios" class="categories">
             <div class="categories__container">
 
                 <div class="categories__header">
@@ -79,48 +94,48 @@
 
                 <div class="categories__grid">
 
-                    <a href="#" class="category-card">
-                        <span class="category-card__icon">🔧</span>
+                    <a href="#servicios" class="category-card">
+                        <span class="category-card__icon" aria-hidden="true">🔧</span>
                         <h3 class="category-card__title">Hogar</h3>
                         <p class="category-card__description">
                             Reparaciones y servicios para tu hogar.
                         </p>
                     </a>
 
-                    <a href="#" class="category-card">
-                        <span class="category-card__icon">💻</span>
+                    <a href="#servicios" class="category-card">
+                        <span class="category-card__icon" aria-hidden="true">💻</span>
                         <h3 class="category-card__title">Tecnología</h3>
                         <p class="category-card__description">
                             Técnicos para tus equipos y dispositivos.
                         </p>
                     </a>
 
-                    <a href="#" class="category-card">
-                        <span class="category-card__icon">🚗</span>
+                    <a href="#servicios" class="category-card">
+                        <span class="category-card__icon" aria-hidden="true">🚗</span>
                         <h3 class="category-card__title">Automotriz</h3>
                         <p class="category-card__description">
                             Profesionales para el cuidado de tu vehículo.
                         </p>
                     </a>
 
-                    <a href="#" class="category-card">
-                        <span class="category-card__icon">📚</span>
+                    <a href="#servicios" class="category-card">
+                        <span class="category-card__icon" aria-hidden="true">📚</span>
                         <h3 class="category-card__title">Educación</h3>
                         <p class="category-card__description">
                             Encuentra profesores y tutores especializados.
                         </p>
                     </a>
 
-                    <a href="#" class="category-card">
-                        <span class="category-card__icon">🧹</span>
+                    <a href="#servicios" class="category-card">
+                        <span class="category-card__icon" aria-hidden="true">🧹</span>
                         <h3 class="category-card__title">Limpieza</h3>
                         <p class="category-card__description">
                             Servicios de limpieza para hogares y negocios.
                         </p>
                     </a>
 
-                    <a href="#" class="category-card">
-                        <span class="category-card__icon">🎨</span>
+                    <a href="#servicios" class="category-card">
+                        <span class="category-card__icon" aria-hidden="true">🎨</span>
                         <h3 class="category-card__title">Construcción</h3>
                         <p class="category-card__description">
                             Profesionales para remodelaciones y proyectos.
@@ -131,6 +146,7 @@
 
             </div>
         </section>
+
         <section class="featured-services">
             <div class="featured-services__container">
                 <div class="featured-services__header">
@@ -144,7 +160,7 @@
                         </h2>
                     </div>
 
-                    <a href="#" class="button button--secondary">
+                    <a href="#servicios" class="button button--secondary">
                         Ver todos
                     </a>
                 </div>
@@ -152,9 +168,7 @@
                 <div class="featured-services__grid">
 
                     <!-- Servicio 1 -->
-
                     <article class="service-card">
-
                         <div class="service-card__image">
                             <span class="service-card__category">
                                 Tecnología
@@ -162,7 +176,6 @@
                         </div>
 
                         <div class="service-card__content">
-
                             <h3 class="service-card__title">
                                 Técnico de Computadoras
                             </h3>
@@ -186,16 +199,11 @@
                                     Ver servicio
                                 </a>
                             </div>
-
                         </div>
-
                     </article>
 
-
                     <!-- Servicio 2 -->
-
                     <article class="service-card">
-
                         <div class="service-card__image service-card__image--electrician">
                             <span class="service-card__category">
                                 Hogar
@@ -203,7 +211,6 @@
                         </div>
 
                         <div class="service-card__content">
-
                             <h3 class="service-card__title">
                                 Electricista
                             </h3>
@@ -227,16 +234,11 @@
                                     Ver servicio
                                 </a>
                             </div>
-
                         </div>
-
                     </article>
 
-
                     <!-- Servicio 3 -->
-
                     <article class="service-card">
-
                         <div class="service-card__image service-card__image--plumber">
                             <span class="service-card__category">
                                 Hogar
@@ -244,7 +246,6 @@
                         </div>
 
                         <div class="service-card__content">
-
                             <h3 class="service-card__title">
                                 Gasfitero
                             </h3>
@@ -268,20 +269,17 @@
                                     Ver servicio
                                 </a>
                             </div>
-
                         </div>
-
                     </article>
 
                 </div>
             </div>
         </section>
-        <section class="how-it-works">
 
+        <section id="como-funciona" class="how-it-works">
             <div class="how-it-works__container">
 
                 <div class="how-it-works__header">
-
                     <span class="how-it-works__tag">
                         Simple y rápido
                     </span>
@@ -293,91 +291,47 @@
                     <p class="how-it-works__description">
                         Encuentra el profesional que necesitas en solo tres pasos.
                     </p>
-
                 </div>
-
 
                 <div class="how-it-works__steps">
 
                     <article class="step">
-
-                        <span class="step__number">
-                            01
-                        </span>
-
-                        <div class="step__icon">
-                            🔎
-                        </div>
-
-                        <h3 class="step__title">
-                            Busca un servicio
-                        </h3>
-
+                        <span class="step__number">01</span>
+                        <div class="step__icon">🔎</div>
+                        <h3 class="step__title">Busca un servicio</h3>
                         <p class="step__description">
-                            Encuentra el servicio que necesitas
-                            entre nuestras diferentes categorías.
+                            Encuentra el servicio que necesitas entre nuestras diferentes categorías.
                         </p>
-
                     </article>
 
-
                     <article class="step">
-
-                        <span class="step__number">
-                            02
-                        </span>
-
-                        <div class="step__icon">
-                            👤
-                        </div>
-
-                        <h3 class="step__title">
-                            Elige un profesional
-                        </h3>
-
+                        <span class="step__number">02</span>
+                        <div class="step__icon">👤</div>
+                        <h3 class="step__title">Elige un profesional</h3>
                         <p class="step__description">
-                            Compara profesionales según sus
-                            servicios, ubicación y valoración.
+                            Compara profesionales según sus servicios, ubicación y valoración.
                         </p>
-
                     </article>
 
-
                     <article class="step">
-
-                        <span class="step__number">
-                            03
-                        </span>
-
-                        <div class="step__icon">
-                            💬
-                        </div>
-
-                        <h3 class="step__title">
-                            Contacta directamente
-                        </h3>
-
+                        <span class="step__number">03</span>
+                        <div class="step__icon">💬</div>
+                        <h3 class="step__title">Contacta directamente</h3>
                         <p class="step__description">
-                            Comunícate con el profesional y
-                            coordina los detalles del servicio.
+                            Comunícate con el profesional y coordina los detalles del servicio.
                         </p>
-
                     </article>
 
                 </div>
 
             </div>
-
         </section>
-        <section class="join-us">
 
+        <section id="unete" class="join-us">
             <div class="join-us__container">
 
                 <div class="join-us__content">
-
-                    <span class="join-us__tag">
-                        Para profesionales
-                    </span>
+                    <span class="join-us__tag">Para profesionales</span>
 
                     <h2 class="join-us__title">
                         ¿Tienes un servicio que ofrecer?
@@ -389,165 +343,88 @@
                     </p>
 
                     <ul class="join-us__benefits">
-
                         <li class="join-us__benefit">
                             <span class="join-us__icon">✓</span>
                             Muestra tus servicios
                         </li>
-
                         <li class="join-us__benefit">
                             <span class="join-us__icon">✓</span>
                             Conecta con nuevos clientes
                         </li>
-
                         <li class="join-us__benefit">
                             <span class="join-us__icon">✓</span>
                             Haz crecer tu negocio
                         </li>
-
                     </ul>
 
-                    <a href="#" class="button button--primary">
+                    <a href="#unete" class="button button--primary">
                         Ofrecer mi servicio
                     </a>
-
                 </div>
-
 
                 <div class="join-us__visual">
-
                     <div class="join-us__card">
-
-                        <span class="join-us__card-icon">
-                            👨‍🔧
-                        </span>
-
+                        <span class="join-us__card-icon">👨‍🔧</span>
                         <div>
-                            <strong class="join-us__card-title">
-                                Tu servicio
-                            </strong>
-
-                            <span class="join-us__card-text">
-                                Puede estar aquí
-                            </span>
+                            <strong class="join-us__card-title">Tu servicio</strong>
+                            <span class="join-us__card-text">Puede estar aquí</span>
                         </div>
-
-                        <span class="join-us__card-status">
-                            ✓
-                        </span>
-
+                        <span class="join-us__card-status">✓</span>
                     </div>
+                </div>
 
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer__container">
+
+            <div class="footer__main">
+
+                <div class="footer__brand">
+                    <a href="#inicio" class="footer__logo">CercaYa</a>
+                    <p class="footer__description">
+                        Conectamos personas con profesionales
+                        de confianza cerca de ellos.
+                    </p>
+                </div>
+
+                <div class="footer__column">
+                    <h3 class="footer__title">CercaYa</h3>
+                    <a href="#inicio" class="footer__link">Inicio</a>
+                    <a href="#como-funciona" class="footer__link">Cómo funciona</a>
+                    <a href="#" class="footer__link">Nosotros</a>
+                </div>
+
+                <div class="footer__column">
+                    <h3 class="footer__title">Para usuarios</h3>
+                    <a href="#servicios" class="footer__link">Buscar servicios</a>
+                    <a href="#servicios" class="footer__link">Categorías</a>
+                    <a href="#servicios" class="footer__link">Profesionales</a>
+                </div>
+
+                <div class="footer__column">
+                    <h3 class="footer__title">Para profesionales</h3>
+                    <a href="#unete" class="footer__link">Ofrecer mi servicio</a>
+                    <a href="#" class="footer__link">Contacto</a>
                 </div>
 
             </div>
 
-        </section>
-    </main>
-<footer class="footer">
-
-    <div class="footer__container">
-
-        <div class="footer__main">
-
-            <div class="footer__brand">
-
-                <a href="#" class="footer__logo">
-                    CercaYa
-                </a>
-
-                <p class="footer__description">
-                    Conectamos personas con profesionales
-                    de confianza cerca de ellos.
+            <div class="footer__bottom">
+                <p class="footer__copyright">
+                    © 2026 CercaYa. Todos los derechos reservados.
                 </p>
 
-            </div>
-
-
-            <div class="footer__column">
-
-                <h3 class="footer__title">
-                    CercaYa
-                </h3>
-
-                <a href="#" class="footer__link">
-                    Inicio
-                </a>
-
-                <a href="#" class="footer__link">
-                    Cómo funciona
-                </a>
-
-                <a href="#" class="footer__link">
-                    Nosotros
-                </a>
-
-            </div>
-
-
-            <div class="footer__column">
-
-                <h3 class="footer__title">
-                    Para usuarios
-                </h3>
-
-                <a href="#" class="footer__link">
-                    Buscar servicios
-                </a>
-
-                <a href="#" class="footer__link">
-                    Categorías
-                </a>
-
-                <a href="#" class="footer__link">
-                    Profesionales
-                </a>
-
-            </div>
-
-
-            <div class="footer__column">
-
-                <h3 class="footer__title">
-                    Para profesionales
-                </h3>
-
-                <a href="#" class="footer__link">
-                    Ofrecer mi servicio
-                </a>
-
-                <a href="#" class="footer__link">
-                    Contacto
-                </a>
-
+                <div class="footer__legal">
+                    <a href="#" class="footer__link">Privacidad</a>
+                    <a href="#" class="footer__link">Términos</a>
+                </div>
             </div>
 
         </div>
-
-
-        <div class="footer__bottom">
-
-            <p class="footer__copyright">
-                © 2026 CercaYa. Todos los derechos reservados.
-            </p>
-
-            <div class="footer__legal">
-
-                <a href="#" class="footer__link">
-                    Privacidad
-                </a>
-
-                <a href="#" class="footer__link">
-                    Términos
-                </a>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</footer>
+    </footer>
 
 </body>
 
